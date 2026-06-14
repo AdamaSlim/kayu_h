@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="brand">
+                <h1>KAYU-H</h1>
+                <p>Kampüs Yol Bulma</p>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('navigasyon')">Navigasyon</button>
+                <button class="tab-btn" onclick="switchTab('karsilastirma')">Rota Karşılaştırma</button>
+            </div>
+
+            <div class="controls card">
+                <label for="startSelect">Başlangıç</label>
+                <select id="startSelect"></select>
+                
+                <label for="targetSelect">Hedef</label>
+                <select id="targetSelect"></select>
+                
+                <button class="primary-btn" onclick="calculateRoutes()">Rotaları Hesapla</button>
+            </div>
+
+            <div id="navigasyonTab" class="tab-content active">
+                <div class="route-option card active-route" id="card-astar" onclick="highlightRoute('astar')">
+                    <h3>En Hızlı Rota (ASTAR)</h3>
+                    <div class="metrics">
+                        <div><span id="astardist">0 m</span><small>Mesafe</small></div>
+                        <div><span id="astartime">0 dk</span><small>Süre</small></div>
+                        <div><span id="astarnodes">0</span><small>Ziyaret</small></div>
+                    </div>
+                    <ul id="astarItinerary" class="itinerary"></ul>
+                </div>
+
+                <div class="route-option card" id="card-bfs" onclick="highlightRoute('bfs')">
+                    <h3>En Az Aşamalı Rota (BFS)</h3>
+                    <div class="metrics">
+                        <div><span id="bfsdist">0 m</span><small>Mesafe</small></div>
+                        <div><span id="bfstime">0 dk</span><small>Süre</small></div>
+                        <div><span id="bfsnodes">0</span><small>Ziyaret</small></div>
+                    </div>
+                    <ul id="bfsItinerary" class="itinerary"></ul>
+                </div>
+
+                <div class="route-option card" id="card-dfs" onclick="highlightRoute('dfs')">
+                    <h3>Alternatif Rota (DFS)</h3>
+                    <div class="metrics">
+                        <div><span id="dfsdist">0 m</span><small>Mesafe</small></div>
+                        <div><span id="dfstime">0 dk</span><small>Süre</small></div>
+                        <div><span id="dfsnodes">0</span><small>Ziyaret</small></div>
+                    </div>
+                    <ul id="dfsItinerary" class="itinerary"></ul>
+                </div>
+
+                <div class="nav-legend-card card">
+                    <h4>Renk ve Çizgi Açıklamaları</h4>
+                    <div class="legend-list">
+                        <div class="legend-row">
+                            <span class="line-indicator astar-line"></span>
+                            <p><strong>A* Rotası:</strong> Mavi Çizgi</p>
+                        </div>
+                        <div class="legend-row">
+                            <span class="line-indicator dfs-line"></span>
+                            <p><strong>DFS Rotası:</strong> Kırmızı Kesikli Çizgi</p>
+                        </div>
+                        <div class="legend-row">
+                            <span class="line-indicator bfs-line"></span>
+                            <p><strong>BFS Rotası:</strong> Yeşil Noktalı Çizgi</p>
+                        </div>
+                        <div class="legend-row">
+                            <span class="node-indicator active-node"></span>
+                            <p><strong>Siyah Düğümler:</strong> Aktif Duraklar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="karsilastirmaTab" class="tab-content">
+                <div class="card">
+                    <h3>Karşılaştırma Tablosu</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Algoritma</th>
+                                <th>Mesafe (m)</th>
+                                <th>Ziyaret Edilen Durak</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ASTAR</strong></td>
+                                <td id="t-astardist">-</td>
+                                <td id="t-astarnodes">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BFS</strong></td>
+                                <td id="t-bfsdist">-</td>
+                                <td id="t-bfsnodes">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DFS</strong></td>
+                                <td id="t-dfsdist">-</td>
+                                <td id="t-dfsnodes">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <svg id="campusMap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
+                <g id="base-edges-group"></g>
+                
+                <g id="active-routes-group"></g>
+                
+                <g id="nodes-group"></g>
+                
+                <g id="labels-group"></g>
+            </svg>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

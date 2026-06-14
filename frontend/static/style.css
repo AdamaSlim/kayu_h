@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 400px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.tabs {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.tab-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.controls label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+    margin-top: 8px;
+}
+
+.controls select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 14px;
+    margin-bottom: 8px;
+    outline: none;
+}
+
+.primary-btn {
+    width: 100%;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.route-option {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+}
+
+.route-option.active-route {
+    border-color: #1d4ed8;
+}
+
+.route-option h3 {
+    font-size: 14px;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.metrics {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.metrics span {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.metrics small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.itinerary {
+    margin-top: 12px;
+    padding-left: 16px;
+    font-size: 12px;
+    color: #334155;
+    display: none;
+}
+
+.route-option.active-route .itinerary {
+    display: block;
+}
+
+.map-container {
+    flex: 1;
+    height: 100%;
+    background: #ffffff;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+}
+
+.map-edge {
+    stroke: #e2e8f0;
+    stroke-width: 5px;
+    stroke-linecap: round;
+}
+
+.map-node {
+    fill: #ffffff;
+    stroke: #94a3b8;
+    stroke-width: 2.5px;
+}
+
+.node-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #475569;
+    pointer-events: none;
+}
+
+
+.dynamic-path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.path-astar {
+    stroke: #1e90ff !important;
+    stroke-width: 8px !important;
+    opacity: 0.90 !important;
+}
+
+.path-dfs {
+    stroke: #ff4757 !important;
+    stroke-width: 5px !important;
+    stroke-dasharray: 10, 10 !important;
+    opacity: 1 !important;
+}
+
+.path-bfs {
+    stroke: #2ed573 !important;
+    stroke-width: 3px !important;
+    stroke-dasharray: 2, 5 !important;
+    opacity: 1 !important;
+}
+
+/* Nœuds faisant partie d'un tracé actif */
+.map-node.active {
+    fill: #0f172a !important;
+    stroke: #0f172a !important;
+    stroke-width: 3px !important;
+}
+
+/* Légende basse */
+.nav-legend-card h4 {
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 4px;
+}
+
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-row p {
+    font-size: 11px;
+    color: #475569;
+}
+
+.line-indicator {
+    width: 30px;
+    height: 6px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.astar-line { background-color: #1e90ff; opacity: 0.90; }
+.dfs-line { background-color: #ff4757; }
+.bfs-line { background-color: #2ed573; }
+
+.node-indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.active-node {
+    background-color: #0f172a;
+    border: 2px solid #0f172a;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+.compare-table th, .compare-table td {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+.compare-table th {
+    background: #f8fafc;
+}
